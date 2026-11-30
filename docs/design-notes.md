@@ -28,11 +28,16 @@ to implement or fork anyone else's BLE stack — any BLE GATT client works.
 
 ## Forge SDK status
 
-- **Beta 1**: emulator support only. On-watch deployment is **Beta 2**, not yet released.
-- Test `watchface/zmanim.js` today by cloning `olleewatch/forge_emulator`, opening `index.html`,
-  and using **Load file**.
+- **Beta 2** (was Beta 1 when this project started): on-watch deployment works (through the
+  Ollee Watch app, **Settings > Forge Apps**), and so does submitting to the **Forge App Store**
+  — see [`docs/app-store-listing.md`](app-store-listing.md) for that submission.
+- Test `watchface/zmanim.js` by cloning `olleewatch/forge_emulator`, serving it over HTTP
+  (`python -m http.server`, then open `http://localhost:.../`) and using **Load file**. Opening
+  `index.html` directly still works for the emulator itself, but **Upload** (to a real watch or
+  the App Store) needs the HTTP server.
 - A Forge script is a single JS file, max **8158 bytes** (UTF-8). No `require`, no modules, no
   network, no storage — it's one self-contained file per the SDK's own constraints.
+  `watchface/zmanim.js` is about 2.3 KB (28% of the budget).
 - The watch has 3 Forge slots (`FA`/`FB`/`FC`); the emulator runs one at a time as `FA`.
 
 ## BLE protocol (official, not reverse-engineered)
@@ -44,7 +49,9 @@ to implement or fork anyone else's BLE stack — any BLE GATT client works.
   20-byte notification chunks). Not currently used by `zmanim.js`, but available if the watch
   ever needs to report something back (e.g. battery, or an ack).
 - Message format this project defines on top of that (see `watchface/zmanim.js` header comment):
-  byte 0 is `'1'`/`'0'` (urgent / routine), remaining bytes are display text.
+  byte 0 is `'1'`/`'0'` (urgent / routine), byte 1 is `'1'`/`'0'` (PM / AM), bytes 2-5 are
+  zero-padded 12-hour `HHMM` digits. No colon or letter suffix travels in the message - see
+  "Watch display" below for why that changed from the original Beta 1-era protocol.
 
 ## Watch display
 
@@ -53,16 +60,23 @@ The Ollee Watch is a **7-segment LCD, not pixels**. Per Forge's `docs/concepts/d
 - `Ollee.drawMain(text)` — 6 characters, the main clock digits (positions 4–9).
 - `Ollee.drawDay(text)` — 2 characters, the day digits (positions 2–3); the first of these two
   positions doesn't have all seven segments, so only digits `1`–`3` render reliably there.
-- Both keep the first N characters and right-align by left-padding with spaces.
+- `Ollee.drawColon(on)`, `Ollee.drawPM(on)`, `Ollee.drawLap(on)` — separate indicator segments,
+  not characters. **Added in Beta 2** (the SDK version this project started on, Beta 1, had no
+  such calls, so the colon and AM/PM had to be packed into the text itself - see below).
+- Both `drawMain`/`drawDay` keep the first N characters and right-align by left-padding with
+  spaces.
 - Digits render reliably; letters are hit-or-miss on a 7-segment display. Confirmed in the
   emulator (see README's "Watch Screenshots"): `'zman  '` (the fallback text in
-  `watchface/zmanim.js`) is genuinely hard to read, while `BleMessage`'s time strings
-  (`4:12P`) are clear. The emulator also doesn't render a colon glyph at all - `"4:12P"` shows
-  as `"4  12P"` with a gap, not a visible `:` - so don't count on punctuation rendering either.
-- **Conclusion: the phone app should pre-format display text**, favoring digits/time strings
-  (`4:12P`) over letter abbreviations (`MINCHA`) wherever possible, since the watch does no
-  formatting of its own and can't be relied on to render arbitrary letters well. This is what
-  `BleMessage.kt` already does.
+  `watchface/zmanim.js`) is genuinely hard to read, while the time digits are clear.
+- **Conclusion: the phone app should pre-format display text**, favoring digits over letter
+  abbreviations (`MINCHA`) wherever possible, since the watch does no formatting of its own and
+  can't be relied on to render arbitrary letters well. This is what `BleMessage.kt` already does.
+- **Beta 1 → Beta 2 correction**: the original protocol packed a literal `:` and `P`/`A` suffix
+  into the text (e.g. `"4:12P"`) because there was no dedicated colon/PM API yet, and testing
+  found the emulator didn't render that `:` glyph at all (`"4:12P"` showed as `"4  12P"`). Beta 2
+  added `Ollee.drawColon`/`Ollee.drawPM`, so the protocol now sends plain digits plus a PM flag
+  and the watch lights its own colon/PM segments - confirmed rendering correctly in the emulator
+  (see README's "Watch Screenshots").
 
 ## Feedback: no alarm/bell access
 
@@ -131,6 +145,22 @@ immediately once the service actually sent a message. Unit tests never exercise 
 lifecycle or threading, so this slipped through until real hardware. Fixed by routing
 `onStatusChanged` through a main-thread `Handler` in the service.
 
+## Forge App Store submission readiness
+
+Checked `watchface/zmanim.js` against the publishing guide's review checklist
+(`forge_emulator`'s `docs/guides/publishing.md`):
+
+- **Events, not timers**: already event-driven (`E_BLE_RX`, `a_short`); the only timer is the
+  beep-chain's `Ollee.setTimeout`, which is short-lived and self-clearing (matches the SDK's own
+  `examples/chime.js` pattern) rather than a persistent polling timer.
+- **Buttons over gestures**: the face has no tilt/tap-only features, so nothing to fix.
+- **Robustness**: `ble_rx` tolerates malformed/short `data` without throwing; drawing is guarded
+  by `Ollee.active()` in the background path.
+- **Size**: ~2.3 KB of ~8158 - plenty of headroom.
+- Listing text, icon (`docs/assets/app-icon.png`, 512×512, ~22 KB), and submission steps are
+  drafted in [`docs/app-store-listing.md`](app-store-listing.md). Actually submitting needs
+  signing in to an Ollee Watch account from the emulator's Upload dialog - a manual step.
+
 ## Open questions
 
 - Support multiple halachic opinions (GRA / MGA / Baal HaTanya, all in the same Hebcal zmanim
@@ -140,8 +170,8 @@ lifecycle or threading, so this slipped through until real hardware. Fixed by ro
   signal so the phone only pushes routine updates while someone's actually looking?
 - No settings UI yet — location override and candle-lighting minutes are `SharedPreferences`
   only (`Prefs.kt`), set by nothing (no screen writes them yet).
-- Timeline is gated on Forge Beta 2 for actual on-watch deployment; the phone app builds and
-  passes its unit tests but has never talked to a real watch, only the protocol docs.
+- The phone app has been run on a real Android phone but never against a real watch - only the
+  emulator and the protocol docs. Worth confirming once there's a physical Forge slot to test.
 - If "today" rolls over to tomorrow with nothing left in `nextUpcoming` (e.g. late at night,
   after tonight's last zman), the app doesn't fall back to fetching tomorrow's date until the
   next poll naturally picks up the new `LocalDate` — a few hours with a stale display overnight,

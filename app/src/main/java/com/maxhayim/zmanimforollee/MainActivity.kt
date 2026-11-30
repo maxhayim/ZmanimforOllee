@@ -113,9 +113,9 @@ class MainActivity : Activity() {
             BleConnectionState.CONNECTING -> "Connecting to watch…"
             BleConnectionState.DISCONNECTED -> getString(R.string.watch_not_paired)
         }
-        val lastMessage = s.lastMessage
-        lastMessageText.text = if (lastMessage != null) {
-            "${getString(R.string.label_last_message)}: ${lastMessage.drop(1)}"
+        val lastDisplay = s.lastDisplay
+        lastMessageText.text = if (lastDisplay != null) {
+            "${getString(R.string.label_last_message)}: $lastDisplay"
         } else {
             ""
         }

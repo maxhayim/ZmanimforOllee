@@ -20,9 +20,11 @@
 **Zmanim for Ollee** pushes halachic times (zmanim) to an [**Ollee Watch**](https://www.olleewatch.com/) — candle lighting, Havdalah, and daily tefillah times — as a custom watchface, built on the official **[Ollee Watch Forge](https://github.com/olleewatch/forge_emulator)** SDK.
 
 Ollee Watch Forge lets you write custom watchfaces in plain JavaScript and talk to the
-watch over a documented BLE GATT service — no more reverse engineering required. (It's
-currently **Beta 1**: emulator support only, with on-watch deployment coming in Beta 2 —
-see [Status](#status).) Earlier design work in this repo leaned on the community protocol
+watch over a documented BLE GATT service — no more reverse engineering required. It's now
+**Beta 2**: on-watch deployment and submitting to the **Forge App Store** both work (see
+[Status](#status) and [`docs/app-store-listing.md`](docs/app-store-listing.md) for the
+submission itself, which needs a real Ollee Watch account and is a manual, one-time step).
+Earlier design work in this repo leaned on the community protocol
 reverse-engineered by [FreeOllee](https://github.com/Arthur86000/FreeOllee) (Arthur86000) and
 [FreeOllee-Faces / Super FreeOllee](https://github.com/kenblizzardcaron/FreeOllee-Faces)
 (kenblizzardcaron); that effort is credited in Acknowledgments but is no longer the
@@ -37,9 +39,9 @@ No scraping, no shared credentials.
 
 - Pulls daily zmanim from the **Hebcal Zmanim API** (`hebcal.com/zmanim`) for your GPS location.
 - Pulls candle lighting / Havdalah times (weekly Shabbat **and** Yom Tov) from the **Hebcal Calendar API** (`hebcal.com/hebcal`).
-- A phone-side app computes the next zman and writes a short text message to the watch over
-  Forge's BLE GATT service; the [`watchface/zmanim.js`](watchface/zmanim.js) Forge face just
-  displays whatever it receives on the clock digits (`Ollee.drawMain`) and chimes.
+- A phone-side app computes the next zman and writes a short message to the watch over Forge's
+  BLE GATT service; the [`watchface/zmanim.js`](watchface/zmanim.js) Forge face just displays
+  whatever time it receives (digits, colon, and AM/PM indicator) and chimes.
 - Candle lighting / Havdalah messages are flagged **urgent** and get three beeps instead of
   one — the one reminder you can't just check your phone for once Shabbat starts.
 - The watchface keeps listening for messages in the background (`Ollee.subscribe(E_BLE_RX)`),
@@ -71,18 +73,20 @@ by posting that callback through a main-thread `Handler`.
 
 ### Watch Screenshots
 
-From the [Forge emulator](https://github.com/olleewatch/forge_emulator) (Beta 1 is
-emulator-only — no real watch to screenshot yet):
+From the [Forge emulator](https://github.com/olleewatch/forge_emulator) (Beta 2; still no real
+watch to screenshot against):
 
 | Idle (no message received) | Routine update | Urgent alert |
 |:---:|:---:|:---:|
-| <img src="docs/assets/screenshots/watch/idle.png" width="220" alt="Watch showing the idle 'zman' fallback text, illustrating why letters are a bad idea on this display"> | <img src="docs/assets/screenshots/watch/routine-update.png" width="220" alt="Watch showing a routine zman time update, 4 12P"> | <img src="docs/assets/screenshots/watch/urgent-alert.png" width="220" alt="Watch showing an urgent candle-lighting alert with the LAP indicator lit"> |
+| <img src="docs/assets/screenshots/watch/idle.png" width="220" alt="Watch showing the idle 'zman' fallback text, illustrating why letters are a bad idea on this display"> | <img src="docs/assets/screenshots/watch/routine-update.png" width="220" alt="Watch showing a routine zman time update, 6:53 with the colon lit and no PM indicator"> | <img src="docs/assets/screenshots/watch/urgent-alert.png" width="220" alt="Watch showing an urgent candle-lighting alert, 6:08 PM, with the LAP indicator lit"> |
 
 The idle screenshot is a good illustration of design-notes.md's "prefer digits over letters"
 point: the fallback text `'zman  '` is genuinely hard to read on the 7-segment display, while
-the time-formatted updates (routine and urgent) are clear. The urgent screenshot also shows the
-`LAP` indicator lighting up and the emulator's speaker icon, both driven by
-`watchface/zmanim.js`'s beep-chain.
+the time-formatted updates (routine and urgent) are clear. Those two also show the watch's own
+colon and PM indicators lighting correctly — a Beta 2 display API that replaced an earlier
+workaround of packing a `:` character and `P`/`A` suffix into the text itself (which didn't
+render on Beta 1). The urgent screenshot also shows the `LAP` indicator lighting up, both driven
+by `watchface/zmanim.js`'s beep-chain.
 
 ---
 
@@ -90,14 +94,19 @@ the time-formatted updates (routine and urgent) are clear. The urgent screenshot
 
 🚧 Early WIP.
 
-- [x] Forge watchface script (`watchface/zmanim.js`) — receives text + an urgent flag over BLE,
-      displays it, chimes. Runs today in the [Forge emulator](https://github.com/olleewatch/forge_emulator).
+- [x] Forge watchface script (`watchface/zmanim.js`) — receives a time + urgent flag over BLE,
+      displays it (digits, colon, AM/PM), chimes. Runs today in the
+      [Forge emulator](https://github.com/olleewatch/forge_emulator).
 - [x] Phone app (`app/`) — Hebcal polling, next-zman scheduling, Shabbat/Yom Tov freeze mode, BLE
       writes to the watch over Forge's GATT service. Builds and unit tests pass
-      (`./gradlew assembleDebug test`); now also run on a real Android phone (not yet against a
-      real watch, since that's gated on Forge Beta 2 — see below).
-- [ ] On-watch deployment — blocked on Forge **Beta 2** (Beta 1 is emulator-only), so the phone
-      app has nothing to actually connect to yet.
+      (`./gradlew assembleDebug test`); also run on a real Android phone (not yet against a real
+      watch — see below).
+- [x] On-watch deployment — unblocked now that Forge **Beta 2** is out (Beta 1 was
+      emulator-only); not yet tried against a real watch, since that needs the Ollee Watch app
+      and a physical Forge slot.
+- [ ] Submit to the **Forge App Store** — listing text is drafted in
+      [`docs/app-store-listing.md`](docs/app-store-listing.md); actually submitting needs signing
+      in with an Ollee Watch account, so that step is still manual.
 - [ ] Multiple halachic opinions (currently GRA only), manual settings UI for location/candle
       minutes (currently SharedPreferences only, no screen for them yet).
 
@@ -109,21 +118,24 @@ Design notes so far live in [`docs/design-notes.md`](docs/design-notes.md).
 
 [`watchface/zmanim.js`](watchface/zmanim.js) is a Forge watchface: a single self-contained
 JavaScript file, no phone-app code baked in. Test it by cloning
-[olleewatch/forge_emulator](https://github.com/olleewatch/forge_emulator), opening `index.html`,
-and using **Load file** to load `zmanim.js`.
+[olleewatch/forge_emulator](https://github.com/olleewatch/forge_emulator) (Beta 2 or later),
+opening `index.html`, and using **Load file** to load `zmanim.js`. Submitting it to the Forge
+App Store is covered separately in
+[`docs/app-store-listing.md`](docs/app-store-listing.md).
 
 **BLE message protocol** (phone → watch, over Forge's BLE service
 `C6FB0001-A37D-40AC-89BE-887D25E1F5B3`, write to RX `C6FB0002-...`):
 
 - Byte 0: `'1'` for an urgent alert (candle lighting / Havdalah), `'0'` for a routine update.
-- Remaining bytes: text to show (`Ollee.drawMain` keeps the first 6 characters and
-  right-pads/truncates automatically).
+- Byte 1: `'1'` if the time is PM, `'0'` if AM.
+- Bytes 2-5: zero-padded 12-hour `HHMM` digits, e.g. `"0653"` for 6:53.
 
-The watch display is a 7-segment LCD, not pixels — stick to characters that render cleanly on
-it (digits render reliably; letters are hit-or-miss, see
+No colon or letter suffix travels in the text — the watch lights its own colon and PM segments
+(`Ollee.drawColon`, `Ollee.drawPM`), a Beta 2 display API. The watch display is a 7-segment LCD,
+not pixels — stick to characters that render cleanly on it (digits render reliably; letters are
+hit-or-miss, see
 [`docs/concepts/display.md`](https://github.com/olleewatch/forge_emulator/blob/main/docs/concepts/display.md)
-in the Forge repo). The phone app is expected to pre-format text (e.g. a time like `4:12P`)
-rather than relying on the watch to do any formatting.
+in the Forge repo), which is why this protocol sends digits and flags rather than formatted text.
 
 ---
 

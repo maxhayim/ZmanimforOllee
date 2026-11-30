@@ -40,7 +40,7 @@ class ZmanimForegroundService : Service() {
     }
 
     val connectionState: BleConnectionState get() = bleClient.state
-    val lastMessage: String? get() = prefs.lastSentMessage
+    val lastDisplay: String? get() = prefs.lastSentDisplay
 
     inner class LocalBinder : Binder() {
         fun service(): ZmanimForegroundService = this@ZmanimForegroundService
@@ -160,6 +160,7 @@ class ZmanimForegroundService : Service() {
         if (sent) {
             prefs.lastSentMessage = message
             prefs.lastSentLabel = zman.label + zman.time
+            prefs.lastSentDisplay = "${zman.label}: ${BleMessage.displayText(zman.time)}"
         } else {
             Log.w(TAG, "BLE write failed (not connected?) for message: $message")
         }
@@ -184,7 +185,7 @@ class ZmanimForegroundService : Service() {
 
     private fun buildNotification(): Notification {
         val text = when (bleClient.state) {
-            BleConnectionState.READY -> prefs.lastSentMessage?.let { "Sent: ${it.drop(1)}" }
+            BleConnectionState.READY -> prefs.lastSentDisplay?.let { "Sent: $it" }
                 ?: getString(R.string.notification_text_connected)
             else -> getString(R.string.notification_text_searching)
         }

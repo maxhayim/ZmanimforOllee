@@ -26,7 +26,9 @@ class Prefs(context: Context) {
         get() = prefs.getString(KEY_FROZEN_UNTIL, null)?.let { parse(it) }
         set(value) = prefs.edit().putString(KEY_FROZEN_UNTIL, value?.format(ISO)).apply()
 
-    /** The last message actually written to the watch, for dedupe and for the status UI. */
+    /** The last message actually written to the watch, for dedupe. Raw BLE bytes (flags +
+     *  digits per BleMessage's protocol comment) - not meant for display; see
+     *  [lastSentDisplay] for that. */
     var lastSentMessage: String?
         get() = prefs.getString(KEY_LAST_MESSAGE, null)
         set(value) = prefs.edit().putString(KEY_LAST_MESSAGE, value).apply()
@@ -34,6 +36,11 @@ class Prefs(context: Context) {
     var lastSentLabel: String?
         get() = prefs.getString(KEY_LAST_LABEL, null)
         set(value) = prefs.edit().putString(KEY_LAST_LABEL, value).apply()
+
+    /** Human-readable "<zman label>: <time>" for the app's status UI and notification. */
+    var lastSentDisplay: String?
+        get() = prefs.getString(KEY_LAST_DISPLAY, null)
+        set(value) = prefs.edit().putString(KEY_LAST_DISPLAY, value).apply()
 
     private fun parse(raw: String): OffsetDateTime? = try {
         OffsetDateTime.parse(raw, ISO)
@@ -48,6 +55,7 @@ class Prefs(context: Context) {
         private const val KEY_FROZEN_UNTIL = "frozen_until"
         private const val KEY_LAST_MESSAGE = "last_sent_message"
         private const val KEY_LAST_LABEL = "last_sent_label"
+        private const val KEY_LAST_DISPLAY = "last_sent_display"
         private val ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME
     }
 }

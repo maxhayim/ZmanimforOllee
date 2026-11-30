@@ -1,17 +1,21 @@
 // Zmanim for Ollee: a thin Forge display face. All the real work - Hebcal
 // polling, next-zman scheduling, Shabbat/Yom Tov mode - happens in the
 // phone app; this script has no network access (Forge scripts can't reach
-// one) and does no zmanim math of its own. It just shows whatever text it's
+// one) and does no zmanim math of its own. It just shows whatever time it's
 // sent over BLE, and chimes.
 //
 // Message format written to RX (see forge_emulator's examples/bleEcho.js for
 // the BLE service/characteristic UUIDs):
-//   byte 0:   '1' for an urgent alert (candle lighting / Havdalah), '0' for
-//             a routine update (next zman name or countdown).
-//   byte 1-6: text to show on the clock digits. Ollee.drawMain keeps the
-//             first 6 characters and right-pads/truncates automatically, so
-//             the phone app should pre-format this (e.g. a time like
-//             "4:12P") rather than relying on the watch to do it.
+//   byte 0: '1' for an urgent alert (candle lighting / Havdalah), '0' for a
+//           routine update (next zman).
+//   byte 1: '1' if the time is PM, '0' if AM - drives Ollee.drawPM so the
+//           watch's own AM/PM segment lights up correctly.
+//   byte 2-5: zero-padded 12-hour "HHMM" digits, e.g. "0653" for 6:53.
+//           No colon or letter suffix in the text itself - Ollee.drawColon
+//           lights the watch's real colon segment instead (see
+//           forge_emulator's docs/concepts/display.md "Showing the time"),
+//           which wasn't available before Forge Beta 2 and is why earlier
+//           versions of this face packed the colon/suffix into the text.
 //
 // Background subscription (Ollee.subscribe(E_BLE_RX) in init()) means a
 // message still updates the display and chimes even while another face is
@@ -21,14 +25,17 @@
 // (see forge_emulator's examples/chime.js for the beep-chain pattern this
 // borrows).
 
-var lastText = '';
+var lastDigits = '';
+var lastPm = false;
 var urgent = false;
 var beepsLeft = 0;
 
 const subscribe = E_A_SHORT;
 
 function show() {
-  Ollee.drawMain(lastText || 'zman  ');
+  Ollee.drawMain(lastDigits || 'zman  ');
+  Ollee.drawColon(!!lastDigits);
+  Ollee.drawPM(!!lastDigits && lastPm);
   Ollee.drawLap(urgent);
 }
 
@@ -51,7 +58,8 @@ function enter() {
 // Runs for every message, on screen or not (background-subscribed above).
 function ble_rx(data) {
   urgent = data.charAt(0) === '1';
-  lastText = data.slice(1);
+  lastPm = data.charAt(1) === '1';
+  lastDigits = data.slice(2);
   if (Ollee.active()) show();
   beepsLeft = urgent ? 3 : 1;
   ring();
