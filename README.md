@@ -17,7 +17,7 @@
 
 # 🕯️ Zmanim for Ollee
 
-**Website:** [maxhayim.github.io/ZmanimforOllee](https://maxhayim.github.io/ZmanimforOllee/)
+**Website:** [maxhayim.github.io/ZmanimforOllee](https://maxhayim.github.io/ZmanimforOllee/) · [Español](https://maxhayim.github.io/ZmanimforOllee/es/) · [עברית](https://maxhayim.github.io/ZmanimforOllee/he/) · [ייִדיש](https://maxhayim.github.io/ZmanimforOllee/yi/)
 
 **Zmanim for Ollee** pushes halachic times (zmanim) to an [**Ollee Watch**](https://www.olleewatch.com/) — candle lighting, Havdalah, and daily tefillah times — as a custom watchface, built on the official **[Ollee Watch Forge](https://github.com/olleewatch/forge_emulator)** SDK.
 

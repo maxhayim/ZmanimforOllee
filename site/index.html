@@ -4,57 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zmanim for Ollee: halachic times on your Ollee Watch</title>
-<meta name="description" content="Candle lighting, Havdalah and daily tefillah times on an Ollee Watch, from an Android phone. Early work in progress.">
-<meta property="og:title" content="Zmanim for Ollee">
-<meta property="og:description" content="Candle lighting, Havdalah and daily tefillah times on an Ollee Watch, from an Android phone. Early work in progress.">
+<meta name="description" content="Candle lighting, Havdalah and the daily zmanim on an Ollee Watch, sent from an Android phone. Early work in progress.">
+<meta property="og:title" content="Zmanim for Ollee: halachic times on your Ollee Watch">
+<meta property="og:description" content="Candle lighting, Havdalah and the daily zmanim on an Ollee Watch, sent from an Android phone. Early work in progress.">
 <meta property="og:url" content="https://maxhayim.github.io/ZmanimforOllee/">
 <meta property="og:image" content="https://maxhayim.github.io/ZmanimforOllee/img/urgent-alert.png">
 <link rel="canonical" href="https://maxhayim.github.io/ZmanimforOllee/">
+<link rel="alternate" hreflang="en" href="https://maxhayim.github.io/ZmanimforOllee/">
+<link rel="alternate" hreflang="es" href="https://maxhayim.github.io/ZmanimforOllee/es/">
+<link rel="alternate" hreflang="he" href="https://maxhayim.github.io/ZmanimforOllee/he/">
+<link rel="alternate" hreflang="yi" href="https://maxhayim.github.io/ZmanimforOllee/yi/">
+<link rel="alternate" hreflang="x-default" href="https://maxhayim.github.io/ZmanimforOllee/">
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap">
-<nav><img src="img/logo.png" width="36" height="36" alt="">Zmanim for Ollee<a href="https://github.com/maxhayim/ZmanimforOllee">GitHub</a></nav>
+<div class="bar"><span class="name"><img src="img/logo.png" width="36" height="36" alt=""><bdi>Zmanim for Ollee</bdi></span>
+<nav aria-label="Languages"><ul><li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="he/" lang="he" hreflang="he">עברית</a></li><li><a href="yi/" lang="yi" hreflang="yi">ייִדיש</a></li></ul></nav></div>
 <div class="hero">
+<div>
 <h1>Candle lighting, on your wrist</h1>
-<p class="lead">Zmanim for Ollee sends halachic times from your Android phone to an <a href="https://www.olleewatch.com/">Ollee Watch</a>: candle lighting, Havdalah and the daily tefillah times.</p>
+<p class="lead">Zmanim for Ollee sends halachic times from your Android phone to an <a href="https://www.olleewatch.com/">Ollee Watch</a>: candle lighting, Havdalah, and the daily times for Shema and tefillah.</p>
 <div class="go">
-  <a class="btn" href="https://github.com/maxhayim/ZmanimforOllee">View on GitHub</a>
-  <a class="btn alt" href="https://github.com/maxhayim/ZmanimforOllee/blob/main/docs/design-notes.md">Read the design notes</a>
+  <a class="btn" href="#try">Try it</a>
+  <a class="btn alt" href="https://github.com/maxhayim/ZmanimforOllee">View on GitHub</a>
 </div>
-<figure><img class="frame" src="img/urgent-alert.png" width="822" height="540" alt="Watch face showing 6:08 PM with the PM and LAP indicators lit"><figcaption>An urgent candle-lighting alert, in the Ollee Watch Forge emulator.</figcaption></figure>
+</div>
+<figure><img src="img/urgent-alert.png" width="822" height="540" alt="Drawing of the watch showing 6:08 PM, with the LAP mark lit"><figcaption>An urgent alert in the Ollee Watch emulator. LAP stays lit until you press A.</figcaption></figure>
 </div>
 </div></header>
 <main>
 <section><div class="wrap">
-<h2>Early work in progress</h2>
-<p>The phone app runs on a real Android phone and the watchface runs in the Forge emulator. <strong>Neither has been tried with a real Ollee Watch yet</strong>, and there is no packaged release: you build it from source. Times follow the GRA opinion only, and there is no settings screen yet.</p><p>Please don't rely on it as your only reminder.</p>
+<h2>Before you use it</h2>
+<p>This is early work. The phone app runs on a real Android phone and the watchface runs in the emulator, but <strong>they haven't been tried with a real Ollee Watch yet</strong>. There is nothing to download: you build the app yourself.</p>
+<dl>
+  <dt>Yom Tov is not ready</dt><dd>The app doesn't recognise Yom Tov that falls on a weekday. It gives no candle-lighting alert and doesn't go quiet, so don't run it on Yom Tov.</dd>
+  <dt>Candle lighting is fixed at 18 minutes before sunset</dt><dd>There is no setting for it yet. If your community lights earlier, as in Jerusalem, the alert will be too late for you.</dd>
+  <dt>Don't make it your only reminder</dt><dd>Keep the calendar or clock you already rely on.</dd>
+</dl>
+</div></section>
+<section class="day"><div class="wrap">
+<h2>A Friday on your wrist</h2>
+<p>The watch always shows the next time. These are the times for New York on Friday, January 8, 2027.</p>
+<div class="cols">
+<div><h3>Morning</h3>
+<ul>
+  <li><span>Alot Hashachar</span><b dir="ltr">5:53</b></li>
+  <li><span>Misheyakir</span><b dir="ltr">6:18</b></li>
+  <li><span>Sunrise</span><b dir="ltr">7:20</b></li>
+  <li><span>Latest Shema</span><b dir="ltr">9:41</b></li>
+  <li><span>Latest Shacharit</span><b dir="ltr">10:29</b></li>
+</ul></div>
+<div><h3>Afternoon</h3>
+<ul>
+  <li><span>Chatzot</span><b dir="ltr">12:03</b></li>
+  <li><span>Mincha Gedola</span><b dir="ltr">12:26</b></li>
+  <li><span>Mincha Ketana</span><b dir="ltr">2:48</b></li>
+  <li><span>Plag Hamincha</span><b dir="ltr">3:47</b></li>
+  <li class="hot"><span>Candle lighting</span><b dir="ltr">4:27</b></li>
+</ul></div>
+<div><h3>Shabbat</h3>
+<p>At candle-lighting time the watch beeps three times and shows when Shabbat ends. No more times are sent until Havdalah.</p>
+<ul>
+  <li class="hot"><span>Havdalah</span><b dir="ltr">5:32</b></li>
+</ul></div>
+</div>
+<p class="note">Shema and tefillah times follow the GRA. All times come from <a href="https://www.hebcal.com/">Hebcal</a>.</p>
 </div></section>
 <section><div class="wrap">
-<h2>What it does</h2>
+<h2>How it works</h2>
 <dl>
-  <dt>Daily zmanim</dt><dd>From the Hebcal Zmanim API, for your location.</dd>
-  <dt>Shabbat and Yom Tov</dt><dd>Candle lighting and Havdalah from the Hebcal calendar. Candle lighting is 18 minutes before sunset by default.</dd>
-  <dt>Three beeps when it matters</dt><dd>Candle lighting and Havdalah are marked urgent and beep three times. Everything else beeps once.</dd>
-  <dt>Quiet on Shabbat</dt><dd>When candle-lighting time comes it sends one urgent message, then stops checking and sending until Havdalah.</dd>
-  <dt>Works behind other faces</dt><dd>The watchface keeps listening, so an urgent alert still reaches you while another face is showing.</dd>
+  <dt>The phone does the work</dt><dd>Every five minutes it asks Hebcal for the times where you are, and writes to the watch only when the next one changes.</dd>
+  <dt>One beep or three</dt><dd>A new time beeps once. The start of Shabbat and Havdalah beep three times, up to five minutes after the time itself.</dd>
+  <dt>On Shabbat</dt><dd>The app stops checking and sending times until Havdalah. The Bluetooth connection stays on. Ask your rav whether this suits you.</dd>
+  <dt>The watch shows only the time</dt><dd>It has no room for names. The phone app tells you which zman it is.</dd>
+  <dt>Behind other faces</dt><dd>The watchface is built to beep even while another face is showing.</dd>
+  <dt>Your location</dt><dd>It is sent to Hebcal to work out the times. There is no account.</dd>
 </dl>
 </div></section>
 <section><div class="wrap">
-<h2>Phone and watch</h2>
-<div class="shots"><figure><img class="frame" src="img/routine-update.png" width="822" height="540" alt="Watch face showing 6:53" loading=lazy><figcaption>A routine update, in the emulator.</figcaption></figure><figure><img class="frame" src="img/running.png" width="720" height="1440" alt="The phone app, running, asking to pair a watch" loading=lazy><figcaption>The phone app on a real phone, with no watch paired.</figcaption></figure></div><p>The phone does the work: every five minutes it asks Hebcal what comes next, and writes to the watch only when that changes. The watch just shows the time it is given.</p>
+<h2>On the phone</h2>
+<div class="shots"><figure><img src="img/running.png" width="720" height="1440" alt="The phone app, running, with no watch paired" loading="lazy" class="phone"><figcaption>The app on a real phone, with no watch paired. The app is in English.</figcaption></figure><figure><img src="img/routine-update.png" width="822" height="540" alt="Drawing of the watch showing 6:53" loading="lazy"><figcaption>An ordinary update in the emulator.</figcaption></figure></div>
 </div></section>
-<section><div class="wrap">
+<section id="try"><div class="wrap">
 <h2>Try it</h2>
 <ol>
-  <li>Open the <a href="https://github.com/olleewatch/forge_emulator">Forge emulator</a> (Beta 2 or later) and load <a href="https://github.com/maxhayim/ZmanimforOllee/blob/main/watchface/zmanim.js"><code>zmanim.js</code></a>.</li>
-  <li>Build the Android app with <code>./gradlew assembleDebug</code>.</li>
+  <li>Open the <a href="https://github.com/olleewatch/forge_emulator">Ollee Watch Forge emulator</a> (Beta 2 or later) and load <a href="https://github.com/maxhayim/ZmanimforOllee/blob/main/watchface/zmanim.js"><code>zmanim.js</code></a>.</li>
+  <li>To build the phone app, run <code>./gradlew assembleDebug</code> in the project folder.</li>
   <li>Pair your watch in Android's Bluetooth settings, then press Start in the app.</li>
 </ol>
+<p>Have an Ollee Watch? <a href="https://github.com/maxhayim/ZmanimforOllee/issues">Tell us how it goes</a>.</p>
 </div></section>
 </main>
-<footer><div class="wrap">Times from <a href="https://www.hebcal.com/">Hebcal</a>. An independent project. MIT License. <a href="https://github.com/maxhayim/ZmanimforOllee">Source on GitHub</a> · <a href="https://github.com/maxhayim/ZmanimforOllee/issues">Report a problem</a></div></footer>
-
+<footer><div class="wrap">An independent project, not affiliated with Ollee Watch or Hebcal. MIT License. <a href="https://github.com/maxhayim/ZmanimforOllee">Source on GitHub</a> · <a href="https://github.com/maxhayim/ZmanimforOllee/issues">Report a problem</a></div></footer>
 </body>
 </html>

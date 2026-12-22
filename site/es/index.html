@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zmanim for Ollee: horarios halájicos en tu Ollee Watch</title>
+<meta name="description" content="Encendido de velas, Havdalá y los zmanim del día en un Ollee Watch, enviados desde un teléfono Android. Proyecto en fase inicial.">
+<meta property="og:title" content="Zmanim for Ollee: horarios halájicos en tu Ollee Watch">
+<meta property="og:description" content="Encendido de velas, Havdalá y los zmanim del día en un Ollee Watch, enviados desde un teléfono Android. Proyecto en fase inicial.">
+<meta property="og:url" content="https://maxhayim.github.io/ZmanimforOllee/es/">
+<meta property="og:image" content="https://maxhayim.github.io/ZmanimforOllee/img/urgent-alert.png">
+<link rel="canonical" href="https://maxhayim.github.io/ZmanimforOllee/es/">
+<link rel="alternate" hreflang="en" href="https://maxhayim.github.io/ZmanimforOllee/">
+<link rel="alternate" hreflang="es" href="https://maxhayim.github.io/ZmanimforOllee/es/">
+<link rel="alternate" hreflang="he" href="https://maxhayim.github.io/ZmanimforOllee/he/">
+<link rel="alternate" hreflang="yi" href="https://maxhayim.github.io/ZmanimforOllee/yi/">
+<link rel="alternate" hreflang="x-default" href="https://maxhayim.github.io/ZmanimforOllee/">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="bar"><span class="name"><img src="../img/logo.png" width="36" height="36" alt=""><bdi>Zmanim for Ollee</bdi></span>
+<nav aria-label="Idiomas"><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="../he/" lang="he" hreflang="he">עברית</a></li><li><a href="../yi/" lang="yi" hreflang="yi">ייִדיש</a></li></ul></nav></div>
+<div class="hero">
+<div>
+<h1>El encendido de velas, en tu muñeca</h1>
+<p class="lead">Zmanim for Ollee envía los horarios halájicos desde tu teléfono Android a un <a href="https://www.olleewatch.com/">Ollee Watch</a>: encendido de velas, Havdalá y los horarios diarios del Shemá y la tefilá.</p>
+<div class="go">
+  <a class="btn" href="#try">Pruébalo</a>
+  <a class="btn alt" href="https://github.com/maxhayim/ZmanimforOllee">Ver en GitHub</a>
+</div>
+</div>
+<figure><img src="../img/urgent-alert.png" width="822" height="540" alt="Dibujo del reloj que muestra las 6:08 PM con la marca LAP encendida"><figcaption>Una alerta urgente en el emulador de Ollee Watch. LAP sigue encendido hasta que pulsas A.</figcaption></figure>
+</div>
+</div></header>
+<main>
+<section><div class="wrap">
+<h2>Antes de usarlo</h2>
+<p>El proyecto está en fase inicial. La aplicación funciona en un teléfono Android real y la esfera funciona en el emulador, pero <strong>todavía no se han probado con un Ollee Watch real</strong>. No hay nada para descargar: tienes que compilar la aplicación.</p>
+<dl>
+  <dt>Yom Tov todavía no funciona</dt><dd>La aplicación no reconoce un Yom Tov que cae entre semana. No avisa del encendido de velas ni deja de enviar horarios, así que no la uses en Yom Tov.</dd>
+  <dt>Las velas están fijadas 18 minutos antes de la puesta del sol</dt><dd>Aún no se puede cambiar. Si tu comunidad enciende antes, como en Jerusalén, el aviso te llegará tarde.</dd>
+  <dt>Que no sea tu único recordatorio</dt><dd>Sigue usando el calendario o el reloj en el que ya confías.</dd>
+</dl>
+</div></section>
+<section class="day"><div class="wrap">
+<h2>Un viernes en tu muñeca</h2>
+<p>El reloj muestra siempre el próximo horario. Estos son los de Nueva York para el viernes 8 de enero de 2027.</p>
+<div class="cols">
+<div><h3>Mañana</h3>
+<ul>
+  <li><span>Alot Hashájar</span><b dir="ltr">5:53</b></li>
+  <li><span>Misheyakir</span><b dir="ltr">6:18</b></li>
+  <li><span>Salida del sol</span><b dir="ltr">7:20</b></li>
+  <li><span>Límite del Shemá</span><b dir="ltr">9:41</b></li>
+  <li><span>Límite de Shajarit</span><b dir="ltr">10:29</b></li>
+</ul></div>
+<div><h3>Tarde</h3>
+<ul>
+  <li><span>Jatzot</span><b dir="ltr">12:03</b></li>
+  <li><span>Minjá Guedolá</span><b dir="ltr">12:26</b></li>
+  <li><span>Minjá Ketaná</span><b dir="ltr">2:48</b></li>
+  <li><span>Plag Haminjá</span><b dir="ltr">3:47</b></li>
+  <li class="hot"><span>Encendido de velas</span><b dir="ltr">4:27</b></li>
+</ul></div>
+<div><h3>Shabat</h3>
+<p>A la hora de encender las velas, el reloj suena tres veces y muestra a qué hora termina Shabat. No se envían más horarios hasta la Havdalá.</p>
+<ul>
+  <li class="hot"><span>Havdalá</span><b dir="ltr">5:32</b></li>
+</ul></div>
+</div>
+<p class="note">Los horarios del Shemá y la tefilá siguen la opinión del GRA. Todos los horarios vienen de <a href="https://www.hebcal.com/">Hebcal</a>.</p>
+</div></section>
+<section><div class="wrap">
+<h2>Cómo funciona</h2>
+<dl>
+  <dt>El teléfono hace el trabajo</dt><dd>Cada cinco minutos consulta a Hebcal los horarios del lugar donde estás, y solo escribe en el reloj cuando cambia el próximo.</dd>
+  <dt>Un pitido o tres</dt><dd>Un horario nuevo suena una vez. El comienzo de Shabat y la Havdalá suenan tres veces, hasta cinco minutos después de la hora.</dd>
+  <dt>En Shabat</dt><dd>La aplicación deja de consultar y enviar horarios hasta la Havdalá. La conexión Bluetooth sigue activa. Consulta con tu rabino si es adecuado para ti.</dd>
+  <dt>El reloj muestra solo la hora</dt><dd>No tiene espacio para nombres. La aplicación del teléfono te dice de qué zman se trata.</dd>
+  <dt>Detrás de otras esferas</dt><dd>La esfera está hecha para sonar aunque haya otra en pantalla.</dd>
+  <dt>Tu ubicación</dt><dd>Se envía a Hebcal para calcular los horarios. No hace falta ninguna cuenta.</dd>
+</dl>
+</div></section>
+<section><div class="wrap">
+<h2>En el teléfono</h2>
+<div class="shots"><figure><img src="../img/running.png" width="720" height="1440" alt="La aplicación en marcha, sin reloj vinculado" loading="lazy" class="phone"><figcaption>La aplicación en un teléfono real, sin reloj vinculado. La aplicación está en inglés.</figcaption></figure><figure><img src="../img/routine-update.png" width="822" height="540" alt="Dibujo del reloj que muestra las 6:53" loading="lazy"><figcaption>Una actualización normal en el emulador.</figcaption></figure></div>
+</div></section>
+<section id="try"><div class="wrap">
+<h2>Pruébalo</h2>
+<ol>
+  <li>Abre el <a href="https://github.com/olleewatch/forge_emulator">emulador Ollee Watch Forge</a> (Beta 2 o posterior) y carga <a href="https://github.com/maxhayim/ZmanimforOllee/blob/main/watchface/zmanim.js"><code>zmanim.js</code></a>.</li>
+  <li>Para compilar la aplicación del teléfono, ejecuta <code>./gradlew assembleDebug</code> en la carpeta del proyecto.</li>
+  <li>Vincula el reloj en los ajustes de Bluetooth de Android y pulsa Start en la aplicación.</li>
+</ol>
+<p>¿Tienes un Ollee Watch? <a href="https://github.com/maxhayim/ZmanimforOllee/issues">Cuéntanos cómo te va</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Proyecto independiente, sin relación con Ollee Watch ni con Hebcal. Licencia MIT. <a href="https://github.com/maxhayim/ZmanimforOllee">Código en GitHub</a> · <a href="https://github.com/maxhayim/ZmanimforOllee/issues">Informar de un problema</a></div></footer>
+</body>
+</html>
